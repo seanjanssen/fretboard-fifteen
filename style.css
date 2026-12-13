@@ -1,0 +1,71 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#73ebc2;--gold:#ffca79;--muted:#b2c6c8;--edge:#314448}
+body{margin:0;background:#0c191c;color:#f7f6ee;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:760px;margin:auto;padding:max(16px,env(safe-area-inset-top)) 12px calc(40px + env(safe-area-inset-bottom))}
+header,.line,.metrics,.timeline,.stat{display:flex;align-items:center;gap:8px;justify-content:space-between}
+header{justify-content:start;margin:0 4px 20px}
+header img{border-radius:12px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(19px,5vw,24px);letter-spacing:-.8px}
+small{color:var(--mint);border:1px solid var(--edge);padding:2px 7px;border-radius:8px;font-weight:700;margin-left:auto}
+section,footer,.metrics{padding:clamp(14px,4vw,24px);border-radius:20px;margin:12px 0;background:#16262a;border:1px solid var(--edge)}
+.hero{background:linear-gradient(120deg,#183e3a,#183035);border-color:#38645b}
+strong{color:var(--mint);font-size:12px;letter-spacing:1.2px}
+.line{flex-wrap:wrap;font-size:14px}
+#level{color:var(--muted)}
+h2{font-size:20px;letter-spacing:-.5px}
+.hero h2{font-size:clamp(26px,7vw,36px);margin:12px 0 18px}
+.timeline{display:grid;grid-template-columns:minmax(76px,3fr) 8fr minmax(60px,4fr);margin-bottom:20px}
+.timeline div{border-top:5px solid var(--mint);padding-top:8px}
+.timeline div:first-child{border-color:var(--gold)}
+.timeline div:last-child{border-color:#a7baff}
+.timeline,.metrics,p{color:var(--muted);font-size:14px}
+b{display:block;color:#fff;font-size:17px}
+button,summary{cursor:pointer;min-height:46px;touch-action:manipulation;font:600 16px system-ui}
+button{background:#30454b;color:white;border:0;padding:10px 13px;border-radius:12px}
+button:active{filter:brightness(1.2)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#start,#back,.correct{background:var(--mint);color:#092c23}
+#start{width:100%;min-height:54px;font-size:18px}
+#start span{margin-left:10px}
+.metrics{text-align:center;padding:16px 4px}
+.metrics div{flex:1}
+.metrics div+div{border-left:1px solid var(--edge)}
+.metrics b,#clock{font-size:26px}
+#streak{color:var(--gold)}
+#mastery{color:var(--mint)}
+.stat{margin:12px 0;font-size:14px}
+.stat span:first-child{width:60px}
+.stat span:last-child{width:46px;text-align:right}
+progress{display:block;width:100%;min-width:0;flex:1;height:8px;appearance:none;border:0;background:#34494e;border-radius:10px;overflow:hidden;margin:8px 0}
+progress::-webkit-progress-bar{background:#34494e}
+progress::-webkit-progress-value{background:var(--mint);border-radius:10px}
+progress::-moz-progress-bar{background:var(--mint)}
+details{border-top:1px solid var(--edge);margin-top:12px}
+summary{padding-top:14px;color:var(--mint)}
+p:not(:empty){margin:8px 0 12px}
+#history div,#breakdown div{padding:6px 0;font-size:14px}
+#warning,.wrong{background:#903245;color:white;padding:10px}
+#session{padding:12px}
+#neck{overflow-x:auto;margin:10px 0;overscroll-behavior-x:contain}
+#fretboard{display:grid;grid-template-columns:46px 46px repeat(4,1.2fr) repeat(4,1.1fr) repeat(4,1fr);min-width:700px;background:linear-gradient(#563724,#39261d);isolation:isolate}
+#fretboard span{display:grid;place-items:center;font-size:14px;background:#16262a;min-height:24px}
+#fretboard .tuning{position:sticky;left:0;z-index:1}
+#fretboard button{position:relative;background:transparent;padding:0;border-radius:0;border-right:2px solid #bdab90}
+#fretboard button.open{border-right:4px solid #ffedca;background:#30221b}
+#fretboard button:before{content:"";position:absolute;inset:50% 0 auto;height:var(--gauge);background:#dbc8a8;box-shadow:0 1px 2px #1b100b}
+#fretboard button:focus-visible{outline-offset:-4px}
+#fretboard .lit{color:var(--mint);font-weight:bold;background:#244744}
+#fretboard .target:after,#fretboard .selected:after{content:"";position:absolute;inset:7px;background:var(--mint);border-radius:50%;border:2px solid #142823;max-width:30px;margin:auto}
+#fretboard .selected:after{background:var(--gold)}
+#answers{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#answers button{font-size:20px}
+#feedback{min-height:21px;color:var(--gold)}
+#score{font-size:13px}
+@media(max-width:480px){#session{margin-inline:-8px;padding:8px}header{margin-bottom:8px}footer button{font-size:14px;padding:8px}}
+@media(max-height:730px){
+  main:has(#session:not([hidden])) header{display:none}
+  #session{margin-top:0}
+  #neck{margin:4px 0}
+  #session p{margin:4px 0}
+}

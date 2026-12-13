@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Fretboard Fifteen tests</title>
+<pre id="output">Running…</pre>
+<script src="./core.js"></script>
+<script>
+const out=document.getElementById('output')
+window.onerror=message=>out.textContent='FAIL '+message
+let checks=0
+function check(value,message){
+  if(!value) throw Error(message)
+  checks++
+}
+const G=Guitar
+const expected=[
+  'E F F♯ G G♯ A A♯ B C C♯ D D♯ E',
+  'A A♯ B C C♯ D D♯ E F F♯ G G♯ A',
+  'D D♯ E F F♯ G G♯ A A♯ B C C♯ D',
+  'G G♯ A A♯ B C C♯ D D♯ E F F♯ G',
+  'B C C♯ D D♯ E F F♯ G G♯ A A♯ B',
+  'E F F♯ G G♯ A A♯ B C C♯ D D♯ E'
+]
+expected.forEach((row,s)=>row.split(' ').forEach((name,f)=>{
+  check(G.names[G.note(s,f)]===name,'string '+s+' fret '+f)
+}))
+check(G.flats.join(' ')==='C D♭ D E♭ E F G♭ G A♭ A B♭ B','flats')
+const db=G.empty()
+const good={date:'2026-01-01',minutes:15,attempts:20,correct:17}
+for(let level=1;level<=6;level++){
+  const pool=G.pool(level)
+  check(pool.length===(level===6?78:(level+1)*8),'pool size')
+  for(const p of pool){
+    const options=G.choices(level,p.n)
+    check(new Set(options).size===6 && options.includes(p.n),'unique choices')
+    if(level<6) check(p.s<=level && options.every(n=>G.names[n].length===1),'natural notes')
+  }
+  for(const session of [good,good,{...good,correct:16},good,{...good,attempts:9,correct:9},good,good]){
+    G.complete(db,session)
+    check(db.level===level,'early unlock')
+  }
+  G.complete(db,good)
+  check(db.level===Math.min(6,level+1),'sustained accuracy')
+}
+const p=G.board[1]
+G.record(db,p,false,2)
+check(db.positions[p.key].priority===4,'miss priority')
+G.record(db,p,true,6)
+check(db.positions[p.key].priority===2,'slow priority')
+G.record(db,p,true,1)
+check(db.positions[p.key].priority===0 && db.strings[0].correct===2 && db.stats.F.attempts===3 && db.levels[6].attempts===3,'tracking')
+const old={sessions:[good],stats:{'C♯':{correct:2,attempts:3}}}
+const migrated=G.migrate(old)
+check(migrated.version===2 && migrated.level===1 && migrated.sessions[0].correct===17 && migrated.stats['C♯'].attempts===3,'legacy migration')
+check(JSON.stringify(G.migrate(JSON.parse(JSON.stringify(db))))===JSON.stringify(db),'round trip')
+for(const invalid of [{}, {...db,version:3},{...old,stats:{A:{correct:2,attempts:1}}}]){
+  let rejected=false
+  try{G.migrate(invalid)}catch{rejected=true}
+  check(rejected,'bad backup')
+}
+out.textContent='PASS '+checks+' checks'
+</script>
